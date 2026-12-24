@@ -18,7 +18,7 @@ case "$1" in
         free | awk '/Mem:/ {printf "%.0f\n", $3/$2 * 100}'
         ;;
     disk)
-        df -h / | awk 'NR==2 {gsub("%",""); print $5}'
+        df --output=pcent / 2>/dev/null | tail -n 1 | tr -dc '0-9'; echo
         ;;
     uptime)
         uptime -p | sed 's/up //'

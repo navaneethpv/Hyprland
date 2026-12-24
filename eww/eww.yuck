@@ -9,6 +9,9 @@
 (defpoll cpu_pct :interval "3s" "~/.config/eww/scripts/sysinfo.sh cpu")
 (defpoll ram_pct :interval "5s" "~/.config/eww/scripts/sysinfo.sh ram")
 (defpoll disk_pct :interval "60s" "~/.config/eww/scripts/sysinfo.sh disk")
+(defpoll cpu_svg :interval "3s" "~/.config/eww/scripts/liquid.sh cpu")
+(defpoll ram_svg :interval "5s" "~/.config/eww/scripts/liquid.sh ram")
+(defpoll disk_svg :interval "60s" "~/.config/eww/scripts/liquid.sh disk")
 (defpoll uptime_str :interval "60s" "~/.config/eww/scripts/sysinfo.sh uptime")
 (defpoll bat_pct :interval "30s" "~/.config/eww/scripts/sysinfo.sh battery")
 
@@ -17,6 +20,7 @@
 (defpoll gpu_pct :interval "3s" "~/.config/eww/scripts/gpu.sh usage")
 (defpoll gpu_temp :interval "5s" "~/.config/eww/scripts/gpu.sh temp")
 (defpoll gpu_vram :interval "5s" "~/.config/eww/scripts/gpu.sh vram")
+(defpoll gpu_vram_pct :interval "5s" "~/.config/eww/scripts/gpu.sh vram_pct")
 
 ;; Task Monitor Polls
 (defpoll task_summary :interval "3s" "~/.config/eww/scripts/tasks.sh summary")
@@ -32,6 +36,11 @@
 (defpoll media_title :interval "2s" "~/.config/eww/scripts/media.sh title")
 (defpoll media_artist :interval "2s" "~/.config/eww/scripts/media.sh artist")
 (defpoll media_icon :interval "1s" "~/.config/eww/scripts/media.sh status")
+
+;; Dev Monitor Polls
+(defpoll dev_ports :interval "4s" "~/.config/eww/scripts/dev.sh ports")
+(defpoll dev_docker :interval "5s" "~/.config/eww/scripts/dev.sh docker")
+(defpoll dev_todo :interval "10s" "~/.config/eww/scripts/dev.sh todo")
 
 
 ;; ----------------------------------------------------------------------------
@@ -57,32 +66,42 @@
         (label :class "welcome-title" :text greeting_str :xalign 0 :truncate false :hexpand true)
         (label :class "welcome-sub" :text "󰣇  Arch Linux  •  Hyprland" :xalign 0 :truncate false))
 
-      (box :class "sys-box" :orientation "v" :space-evenly false :spacing 7
-        (box :class "stat-row" :space-evenly false :spacing 10
-          (label :class "stat-icon cpu" :text "  CPU")
-          (progress :class "stat-bar cpu-bar" :value cpu_pct :hexpand true)
-          (label :class "stat-val" :text "${cpu_pct}%"))
+      (box :class "rings-row" :orientation "h" :space-evenly true :spacing 12
+        (box :class "ring-item" :orientation "v" :space-evenly false :spacing 6
+          (overlay :class "liquid-circle"
+            (image :path cpu_svg :image-width 92 :image-height 92)
+            (label :class "liquid-pct" :text "${cpu_pct}%"))
+          (label :class "ring-label cpu" :text "  CPU"))
 
-        (box :class "stat-row" :space-evenly false :spacing 10
-          (label :class "stat-icon ram" :text "  RAM")
-          (progress :class "stat-bar ram-bar" :value ram_pct :hexpand true)
-          (label :class "stat-val" :text "${ram_pct}%"))
+        (box :class "ring-item" :orientation "v" :space-evenly false :spacing 6
+          (overlay :class "liquid-circle"
+            (image :path ram_svg :image-width 92 :image-height 92)
+            (label :class "liquid-pct" :text "${ram_pct}%"))
+          (label :class "ring-label ram" :text "  RAM"))
 
-        (box :class "stat-row" :space-evenly false :spacing 10
-          (label :class "stat-icon disk" :text "󰋊  DSK")
-          (progress :class "stat-bar disk-bar" :value disk_pct :hexpand true)
-          (label :class "stat-val" :text "${disk_pct}%")))
+        (box :class "ring-item" :orientation "v" :space-evenly false :spacing 6
+          (overlay :class "liquid-circle"
+            (image :path disk_svg :image-width 92 :image-height 92)
+            (label :class "liquid-pct" :text "${disk_pct}%"))
+          (label :class "ring-label disk" :text "󰋊  DSK")))
 
-      ;; GPU Section with Rounded Border
-      (box :class "gpu-box" :orientation "v" :space-evenly false :spacing 6
-        (box :space-evenly false
-          (label :class "gpu-title" :text "󰢮  ${gpu_name}" :xalign 0 :hexpand true :truncate false)
-          (label :class "gpu-temp" :text " ${gpu_temp}°C" :xalign 1))
-        (box :class "stat-row" :space-evenly false :spacing 10
-          (label :class "stat-icon gpu" :text "GPU")
-          (progress :class "stat-bar gpu-bar" :value gpu_pct :hexpand true)
-          (label :class "stat-val" :text "${gpu_pct}%"))
-        (label :class "gpu-vram" :text "VRAM: ${gpu_vram}" :xalign 0 :truncate false))
+      ;; GPU Section with Rounded Border & Pill Badges
+      (eventbox :cursor "pointer"
+                :tooltip "Click: Open GPU Monitor"
+                :onclick "sh -c 'command -v nvtop >/dev/null && kitty -e nvtop || nvidia-settings' &"
+        (box :class "gpu-box" :orientation "v" :space-evenly false :spacing 8
+          (box :space-evenly false :spacing 8
+            (label :class "gpu-badge" :text "󰢮  ${gpu_name}" :xalign 0 :truncate false)
+            (label :class "gpu-vram-mini" :text gpu_vram :xalign 1 :hexpand true :truncate false)
+            (label :class "gpu-temp-pill" :text " ${gpu_temp}°C" :xalign 1))
+          (box :class "stat-row" :space-evenly false :spacing 10
+            (label :class "stat-icon gpu" :text "󰘚  CORE")
+            (progress :class "stat-bar gpu-bar" :value gpu_pct :hexpand true)
+            (label :class "stat-val" :text "${gpu_pct}%"))
+          (box :class "stat-row" :space-evenly false :spacing 10
+            (label :class "stat-icon vram" :text "󰍛  VRAM")
+            (progress :class "stat-bar vram-bar" :value gpu_vram_pct :hexpand true)
+            (label :class "stat-val" :text "${gpu_vram_pct}%"))))
 
       (box :class "footer-row" :space-evenly true
         (label :class "footer-item" :text "󰅐  ${uptime_str}" :halign "start" :truncate false)
@@ -98,7 +117,7 @@
   :monitor 0
   :geometry (geometry :x "24px"
                       :y "54px"
-                      :width "680px"
+                      :width "700px"
                       :anchor "top left")
   :stacking "bg"
   :focusable false

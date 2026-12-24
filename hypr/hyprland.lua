@@ -60,7 +60,7 @@ local menu = "rofi -show drun -theme ~/.config/rofi/theme.rasi"
     hl.exec_cmd("hyprsunset &")
     hl.exec_cmd("swayosd-server &")
     hl.exec_cmd("~/.config/hypr/scripts/power-mode.sh &")
-    hl.exec_cmd("eww daemon && eww open-many desktop-widget task-monitor quick-control app-dock media-player &")
+    hl.exec_cmd("eww daemon && eww open-many desktop-widget task-monitor quick-control app-dock media-player dev-monitor &")
     
 end)
 
@@ -189,21 +189,20 @@ hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,  bezier = "def
 
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
--- uncomment all if you wish to use that.
--- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
--- hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
--- hl.window_rule({
---     name  = "no-gaps-wtv1",
---     match = { float = false, workspace = "w[tv1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
--- hl.window_rule({
---     name  = "no-gaps-f1",
---     match = { float = false, workspace = "f[1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
+hl.window_rule({
+    name  = "no-gaps-wtv1",
+    match = { float = false, workspace = "w[tv1]" },
+    border_size = 0,
+    rounding    = 0,
+})
+hl.window_rule({
+    name  = "no-gaps-f1",
+    match = { float = false, workspace = "f[1]" },
+    border_size = 0,
+    rounding    = 0,
+})
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
@@ -313,6 +312,8 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("pkill -x hyprsunset || hyprsunset -t
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switcher.sh"))
 hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("eww open --toggle desktop-widget"))
 hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("eww open --toggle task-monitor"))
+hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd("eww open --toggle dev-monitor"))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("~/.config/hypr/scripts/project-launcher.sh"))
 
 -- Change Wallpaper
 hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/change_wallpaper.sh"))

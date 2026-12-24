@@ -48,6 +48,33 @@
   color: #89b4fa;
 }
 
+/* Liquid Fill Circles (CPU, RAM, DSK) */
+.rings-row {
+  padding: 6px 0;
+}
+
+.liquid-circle {
+  min-width: 92px;
+  min-height: 92px;
+  border-radius: 999px;
+}
+
+.liquid-pct {
+  color: #cdd6f4;
+  font-size: 16px;
+  font-weight: 800;
+  text-shadow: 0 1px 5px rgba(17, 17, 27, 0.95);
+}
+
+.ring-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ring-label.cpu { color: #89b4fa; }
+.ring-label.ram { color: #a6e3a1; }
+.ring-label.disk { color: #f9e2af; }
+
 /* System Bars */
 .stat-row {
   font-size: 14px;
@@ -61,7 +88,8 @@
 .stat-icon.cpu { color: #89b4fa; }
 .stat-icon.ram { color: #a6e3a1; }
 .stat-icon.disk { color: #f9e2af; }
-.stat-icon.gpu { color: #cba6f7; }
+.stat-icon.gpu { color: #a6e3a1; }
+.stat-icon.vram { color: #94e2d5; }
 
 .stat-val {
   min-width: 42px;
@@ -84,31 +112,39 @@
 .cpu-bar progress { background-color: #89b4fa; }
 .ram-bar progress { background-color: #a6e3a1; }
 .disk-bar progress { background-color: #f9e2af; }
-.gpu-bar progress { background-color: #cba6f7; }
+.gpu-bar progress { background-color: #a6e3a1; }
+.vram-bar progress { background-color: #94e2d5; }
 
 /* GPU Rounded Border Box */
 .gpu-box {
-  border: 1.5px solid rgba(203, 166, 247, 0.55);
-  background-color: rgba(30, 30, 46, 0.65);
-  border-radius: 12px;
+  border: 1.5px solid rgba(166, 227, 161, 0.45);
+  background-color: rgba(30, 30, 46, 0.72);
+  border-radius: 14px;
   padding: 12px 14px;
 }
 
-.gpu-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #cba6f7;
+.gpu-badge {
+  background-color: rgba(166, 227, 161, 0.14);
+  color: #a6e3a1;
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 13px;
+  font-weight: 800;
 }
 
-.gpu-temp {
-  font-size: 13px;
-  font-weight: 700;
-  color: #fab387;
-}
-
-.gpu-vram {
-  font-size: 13px;
+.gpu-vram-mini {
+  font-size: 12px;
   color: #a6adc8;
+  font-weight: 600;
+}
+
+.gpu-temp-pill {
+  background-color: rgba(250, 179, 135, 0.14);
+  color: #fab387;
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .footer-row {
@@ -274,4 +310,29 @@
 .media-btn:hover {
   background-color: #b4befe;
   color: #11111b;
+}
+
+/* Dev Monitor */
+.dev-box {
+  padding: 14px 18px;
+}
+
+.dev-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #cba6f7;
+}
+
+.dev-meta {
+  font-size: 11px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(69, 71, 90, 0.6);
+}
+
+.dev-ports { color: #a6e3a1; font-weight: 700; }
+.dev-docker { color: #89b4fa; font-weight: 700; }
+
+.dev-todo {
+  font-size: 12px;
+  color: #cdd6f4;
 }

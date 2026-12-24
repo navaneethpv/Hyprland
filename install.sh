@@ -248,6 +248,7 @@ OFFICIAL_PACKAGES=(
     alacritty
     fish
     zsh
+    starship
 
     # --- GUI Applications ---
     thunar
@@ -455,6 +456,7 @@ CONFIG_FOLDERS=(
     "kitty"
     "fastfetch"
     "fish"
+    "starship"
     "walpaper"
     "dunst"
     "wlogout"
