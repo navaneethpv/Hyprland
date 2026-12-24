@@ -8,6 +8,8 @@
 (defpoll disk_pct :interval "60s" "~/.config/eww/scripts/sysinfo.sh disk")
 (defpoll uptime_str :interval "60s" "~/.config/eww/scripts/sysinfo.sh uptime")
 (defpoll bat_pct :interval "30s" "~/.config/eww/scripts/sysinfo.sh battery")
+(defpoll task_summary :interval "3s" "~/.config/eww/scripts/tasks.sh summary")
+(defpoll top_tasks :interval "2s" "~/.config/eww/scripts/tasks.sh list")
 
 (defwidget desktop_card []
   (box :class "widget-container"
@@ -55,3 +57,43 @@
   :stacking "bg"
   :focusable false
   (desktop_card))
+
+(defwidget task_monitor_card []
+  (box :class "widget-container"
+       :orientation "v"
+       :space-evenly false
+       :spacing 10
+
+    ;; Header
+    (box :class "task-header" :space-evenly false
+      (label :class "task-title" :text "  Task Monitor" :xalign 0 :hexpand true :truncate false)
+      (button :class "btop-btn" :onclick "kitty -e btop &" "Open btop"))
+
+    (label :class "task-summary" :text task_summary :xalign 0 :truncate false)
+
+    ;; Table Header
+    (box :class "task-cols" :space-evenly false :spacing 8
+      (label :class "col-pid" :text "PID" :xalign 0)
+      (label :class "col-cmd" :text "PROCESS" :xalign 0 :hexpand true)
+      (label :class "col-cpu" :text "CPU%" :xalign 1)
+      (label :class "col-mem" :text "MEM%" :xalign 1))
+
+    ;; Top Processes
+    (box :class "task-list" :orientation "v" :space-evenly false :spacing 6
+      (for proc in top_tasks
+        (box :class "task-row" :space-evenly false :spacing 8
+          (label :class "col-pid val-pid" :text {proc.pid} :xalign 0)
+          (label :class "col-cmd val-cmd" :text {proc.cmd} :xalign 0 :hexpand true :limit-width 18)
+          (label :class "col-cpu val-cpu" :text "${proc.cpu}%" :xalign 1)
+          (label :class "col-mem val-mem" :text "${proc.mem}%" :xalign 1))))))
+
+(defwindow task-monitor
+  :monitor 0
+  :geometry (geometry :x "24px"
+                      :y "56px"
+                      :width "48%"
+                      :height "50%"
+                      :anchor "top right")
+  :stacking "bg"
+  :focusable false
+  (task_monitor_card))

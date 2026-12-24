@@ -60,7 +60,7 @@ local menu = "rofi -show drun -theme ~/.config/rofi/theme.rasi"
     hl.exec_cmd("hyprsunset &")
     hl.exec_cmd("swayosd-server &")
     hl.exec_cmd("~/.config/hypr/scripts/power-mode.sh &")
-    hl.exec_cmd("eww daemon && eww open desktop-widget &")
+    hl.exec_cmd("eww daemon && eww open-many desktop-widget task-monitor &")
     
 end)
 
@@ -312,6 +312,7 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("pkill -x hyprsunset || hyprsunset -t 4500 &"))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switcher.sh"))
 hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("eww open --toggle desktop-widget"))
+hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("eww open --toggle task-monitor"))
 
 -- Change Wallpaper
 hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/change_wallpaper.sh"))
@@ -456,6 +457,13 @@ hl.layer_rule({
     name    = "hyde_layer_no_anim",
     match   = { namespace = "^selection$" },
     no_anim = true,
+})
+
+-- Chrome opacity rule (keep crisp readability while keeping subtle glass feel)
+hl.window_rule({
+    name    = "chrome-opacity",
+    match   = { class = "^(google-chrome|Google-chrome)$" },
+    opacity = "0.96 0.90",
 })
 
 -- Hyprland-run windowrule

@@ -509,6 +509,19 @@ setup_symlinks() {
         log_success "Linked $folder"
     done
 
+    # Symlink chrome-flags.conf if present
+    local chrome_flags_src="$DOTFILES_DIR/chrome/chrome-flags.conf"
+    local chrome_flags_dest="$CONFIG_DIR/chrome-flags.conf"
+    if [[ -f "$chrome_flags_src" ]]; then
+        if [[ -L "$chrome_flags_dest" && "$(readlink -f "$chrome_flags_dest")" == "$(readlink -f "$chrome_flags_src")" ]]; then
+            log_skip "$chrome_flags_dest -> already correctly linked"
+        else
+            [[ -e "$chrome_flags_dest" || -L "$chrome_flags_dest" ]] && rm -f "$chrome_flags_dest"
+            ln -sfn "$chrome_flags_src" "$chrome_flags_dest"
+            log_success "Linked chrome-flags.conf"
+        fi
+    fi
+
     # Ensure helper scripts are executable
     if [[ -d "$DOTFILES_DIR/hypr/scripts" ]]; then
         log_info "Ensuring executable permissions on hypr scripts..."
