@@ -315,6 +315,7 @@ AUR_PACKAGES=(
     mpvpaper
     apple_cursor
     otf-commit-mono-nerd
+    eww
 )
 
 # Detect and configure GPU drivers
@@ -457,6 +458,7 @@ CONFIG_FOLDERS=(
     "walpaper"
     "dunst"
     "wlogout"
+    "eww"
     "mako"
     "swappy"
     "btop"

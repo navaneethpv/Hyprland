@@ -1,0 +1,81 @@
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+}
+
+.widget-container {
+  background-color: rgba(17, 17, 27, 0.78);
+  border: 2px solid rgba(203, 166, 247, 0.45);
+  border-radius: 16px;
+  padding: 20px 22px;
+  color: #cdd6f4;
+}
+
+.clock-time {
+  font-size: 36px;
+  font-weight: 800;
+  color: #cba6f7;
+  letter-spacing: 1px;
+}
+
+.clock-date {
+  font-size: 13px;
+  color: #a6adc8;
+}
+
+.welcome-box {
+  padding: 10px 0;
+  border-top: 1px solid rgba(69, 71, 90, 0.6);
+  border-bottom: 1px solid rgba(69, 71, 90, 0.6);
+}
+
+.welcome-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f5e0dc;
+}
+
+.welcome-sub {
+  font-size: 12px;
+  color: #89b4fa;
+}
+
+.stat-row {
+  font-size: 12px;
+}
+
+.stat-icon {
+  min-width: 62px;
+  font-weight: 600;
+}
+
+.stat-icon.cpu { color: #89b4fa; }
+.stat-icon.ram { color: #a6e3a1; }
+.stat-icon.disk { color: #f9e2af; }
+
+.stat-val {
+  min-width: 36px;
+  color: #bac2de;
+  font-weight: 600;
+}
+
+.stat-bar trough {
+  background-color: #313244;
+  border-radius: 6px;
+  min-height: 8px;
+}
+
+.stat-bar progress {
+  border-radius: 6px;
+  min-height: 8px;
+}
+
+.cpu-bar progress { background-color: #89b4fa; }
+.ram-bar progress { background-color: #a6e3a1; }
+.disk-bar progress { background-color: #f9e2af; }
+
+.footer-row {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #a6adc8;
+}

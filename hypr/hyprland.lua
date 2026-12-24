@@ -60,6 +60,7 @@ local menu = "rofi -show drun -theme ~/.config/rofi/theme.rasi"
     hl.exec_cmd("hyprsunset &")
     hl.exec_cmd("swayosd-server &")
     hl.exec_cmd("~/.config/hypr/scripts/power-mode.sh &")
+    hl.exec_cmd("eww daemon && eww open desktop-widget &")
     
 end)
 
@@ -310,6 +311,7 @@ hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("rofi -show window -theme ~/.config
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("pkill -x hyprsunset || hyprsunset -t 4500 &"))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switcher.sh"))
+hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("eww open --toggle desktop-widget"))
 
 -- Change Wallpaper
 hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/change_wallpaper.sh"))

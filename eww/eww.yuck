@@ -1,0 +1,57 @@
+;; Desktop Background Widget (Clock, Welcome Message & System Info)
+
+(defpoll time_str :interval "1s" "date '+%H:%M:%S'")
+(defpoll date_str :interval "60s" "date '+%A, %d %B %Y'")
+(defpoll greeting_str :interval "300s" "~/.config/eww/scripts/sysinfo.sh greeting")
+(defpoll cpu_pct :interval "3s" "~/.config/eww/scripts/sysinfo.sh cpu")
+(defpoll ram_pct :interval "5s" "~/.config/eww/scripts/sysinfo.sh ram")
+(defpoll disk_pct :interval "60s" "~/.config/eww/scripts/sysinfo.sh disk")
+(defpoll uptime_str :interval "60s" "~/.config/eww/scripts/sysinfo.sh uptime")
+(defpoll bat_pct :interval "30s" "~/.config/eww/scripts/sysinfo.sh battery")
+
+(defwidget desktop_card []
+  (box :class "widget-container"
+       :orientation "v"
+       :space-evenly false
+       :spacing 14
+
+    ;; Clock & Date
+    (box :class "clock-box" :orientation "v" :space-evenly false :spacing 2
+      (label :class "clock-time" :text time_str :xalign 0 :truncate false :hexpand true)
+      (label :class "clock-date" :text date_str :xalign 0 :truncate false :hexpand true))
+
+    ;; Welcome Message
+    (box :class "welcome-box" :orientation "v" :space-evenly false :spacing 4
+      (label :class "welcome-title" :text greeting_str :halign "start")
+      (label :class "welcome-sub" :text "󰣇  Arch Linux  •  Hyprland" :halign "start"))
+
+    ;; System Info
+    (box :class "sys-box" :orientation "v" :space-evenly false :spacing 8
+      (box :class "stat-row" :space-evenly false :spacing 10
+        (label :class "stat-icon cpu" :text "  CPU")
+        (progress :class "stat-bar cpu-bar" :value cpu_pct :hexpand true)
+        (label :class "stat-val" :text "${cpu_pct}%"))
+
+      (box :class "stat-row" :space-evenly false :spacing 10
+        (label :class "stat-icon ram" :text "  RAM")
+        (progress :class "stat-bar ram-bar" :value ram_pct :hexpand true)
+        (label :class "stat-val" :text "${ram_pct}%"))
+
+      (box :class "stat-row" :space-evenly false :spacing 10
+        (label :class "stat-icon disk" :text "󰋊  DSK")
+        (progress :class "stat-bar disk-bar" :value disk_pct :hexpand true)
+        (label :class "stat-val" :text "${disk_pct}%"))
+
+      (box :class "footer-row" :space-evenly true
+        (label :class "footer-item" :text "󰅐  ${uptime_str}" :halign "start")
+        (label :class "footer-item" :text "󰁹  ${bat_pct}%" :halign "end")))))
+
+(defwindow desktop-widget
+  :monitor 0
+  :geometry (geometry :x "28px"
+                      :y "56px"
+                      :width "360px"
+                      :anchor "top left")
+  :stacking "bg"
+  :focusable false
+  (desktop_card))
