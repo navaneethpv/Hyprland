@@ -1,86 +1,123 @@
 * {
   all: unset;
-  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
 }
 
 .widget-container {
-  background-color: rgba(17, 17, 27, 0.78);
-  border: 2px solid rgba(203, 166, 247, 0.45);
+  background-color: rgba(17, 17, 27, 0.80);
+  border: 2px solid rgba(203, 166, 247, 0.40);
   border-radius: 16px;
-  padding: 20px 22px;
+  padding: 18px 20px;
   color: #cdd6f4;
 }
 
+/* Clock & Welcome */
 .clock-time {
-  font-size: 36px;
+  font-size: 46px;
   font-weight: 800;
   color: #cba6f7;
   letter-spacing: 1px;
 }
 
 .clock-date {
-  font-size: 13px;
+  font-size: 15px;
   color: #a6adc8;
 }
 
+.mascot-wrap {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: -18px;
+}
+
 .welcome-box {
-  padding: 10px 0;
+  padding: 8px 0;
   border-top: 1px solid rgba(69, 71, 90, 0.6);
   border-bottom: 1px solid rgba(69, 71, 90, 0.6);
 }
 
 .welcome-title {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   color: #f5e0dc;
 }
 
 .welcome-sub {
-  font-size: 12px;
+  font-size: 13px;
   color: #89b4fa;
 }
 
+/* System Bars */
 .stat-row {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .stat-icon {
-  min-width: 62px;
+  min-width: 72px;
   font-weight: 600;
 }
 
 .stat-icon.cpu { color: #89b4fa; }
 .stat-icon.ram { color: #a6e3a1; }
 .stat-icon.disk { color: #f9e2af; }
+.stat-icon.gpu { color: #cba6f7; }
 
 .stat-val {
-  min-width: 36px;
+  min-width: 42px;
   color: #bac2de;
   font-weight: 600;
+  font-size: 13px;
 }
 
 .stat-bar trough {
   background-color: #313244;
   border-radius: 6px;
-  min-height: 8px;
+  min-height: 9px;
 }
 
 .stat-bar progress {
   border-radius: 6px;
-  min-height: 8px;
+  min-height: 9px;
 }
 
 .cpu-bar progress { background-color: #89b4fa; }
 .ram-bar progress { background-color: #a6e3a1; }
 .disk-bar progress { background-color: #f9e2af; }
+.gpu-bar progress { background-color: #cba6f7; }
 
-.footer-row {
-  margin-top: 4px;
-  font-size: 12px;
+/* GPU Rounded Border Box */
+.gpu-box {
+  border: 1.5px solid rgba(203, 166, 247, 0.55);
+  background-color: rgba(30, 30, 46, 0.65);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.gpu-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #cba6f7;
+}
+
+.gpu-temp {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fab387;
+}
+
+.gpu-vram {
+  font-size: 13px;
   color: #a6adc8;
 }
 
-/* Task Monitor Widget */
+.footer-row {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #a6adc8;
+}
+
+/* Task Monitor */
 .task-title {
   font-size: 16px;
   font-weight: 800;
@@ -128,3 +165,113 @@
 .val-cmd { color: #cdd6f4; font-weight: 600; }
 .val-cpu { color: #f38ba8; font-weight: 700; }
 .val-mem { color: #a6e3a1; font-weight: 700; }
+
+/* Quick Control Panel */
+.ctrl-header {
+  font-size: 14px;
+  font-weight: 800;
+  color: #cba6f7;
+}
+
+.ctrl-icon-btn {
+  min-width: 24px;
+  font-size: 14px;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.ctrl-icon-btn.vol { color: #89b4fa; }
+.ctrl-icon-btn.bright { color: #f9e2af; }
+.ctrl-icon-btn:hover { background-color: #313244; }
+
+.ctrl-scale trough {
+  background-color: #313244;
+  border-radius: 8px;
+  min-height: 8px;
+}
+
+.vol-scale highlight {
+  background-color: #89b4fa;
+  border-radius: 8px;
+}
+
+.bright-scale highlight {
+  background-color: #f9e2af;
+  border-radius: 8px;
+}
+
+.ctrl-btn {
+  background-color: #1e1e2e;
+  border: 1px solid #45475a;
+  color: #cdd6f4;
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ctrl-btn:hover {
+  border-color: #cba6f7;
+  color: #cba6f7;
+}
+
+.ctrl-btn.active {
+  background-color: #cba6f7;
+  color: #11111b;
+  border-color: #cba6f7;
+}
+
+/* Bottom App Dock */
+.dock-container {
+  background-color: rgba(17, 17, 27, 0.85);
+  border: 2px solid rgba(203, 166, 247, 0.45);
+  border-radius: 18px;
+  padding: 8px 14px;
+}
+
+.dock-btn {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 18px;
+}
+
+.dock-btn:hover {
+  background-color: #cba6f7;
+  color: #11111b;
+}
+
+/* Small Media Player */
+.media-box {
+  padding: 12px 16px;
+}
+
+.media-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #cba6f7;
+}
+
+.media-artist {
+  font-size: 11px;
+  color: #a6adc8;
+}
+
+.media-btn {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.media-btn.play {
+  background-color: #cba6f7;
+  color: #11111b;
+}
+
+.media-btn:hover {
+  background-color: #b4befe;
+  color: #11111b;
+}

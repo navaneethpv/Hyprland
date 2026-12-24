@@ -60,7 +60,7 @@ local menu = "rofi -show drun -theme ~/.config/rofi/theme.rasi"
     hl.exec_cmd("hyprsunset &")
     hl.exec_cmd("swayosd-server &")
     hl.exec_cmd("~/.config/hypr/scripts/power-mode.sh &")
-    hl.exec_cmd("eww daemon && eww open-many desktop-widget task-monitor &")
+    hl.exec_cmd("eww daemon && eww open-many desktop-widget task-monitor quick-control app-dock media-player &")
     
 end)
 

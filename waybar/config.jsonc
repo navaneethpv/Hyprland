@@ -56,6 +56,7 @@
 		"modules": [
 			"tray",
 			"backlight",
+			"mpris",
 			"pulseaudio",
 			"network",
 			"bluetooth",
@@ -127,15 +128,26 @@
 		"tooltip": false
 	},
 
+	"mpris": {
+		"format": "{status_icon}",
+		"status-icons": {
+			"playing": "",
+			"paused": ""
+		},
+		"tooltip-format": "{title} — {artist}\nClick: Play/Pause",
+		"on-click": "playerctl play-pause",
+		"on-click-right": "playerctl next"
+	},
+
 	"pulseaudio": {
 		"format": "{icon} {volume}%",
 		"format-muted": "󰝟 Muted",
 		"format-icons": {
 			"default": ["", "", ""]
 		},
-		"on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-		"on-click-right": "pavucontrol",
-		"tooltip": false
+		"on-click": "sh -c 'command -v pavucontrol >/dev/null && pavucontrol || kitty -e alsamixer'",
+		"on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+		"tooltip-format": "Left-click: Sound Settings\nRight-click: Mute/Unmute"
 	},
 
 	"network": {
@@ -143,17 +155,19 @@
 		"format-ethernet": "󰈀  Wired",
 		"format-disconnected": "󰖪  Offline",
 		"max-length": 16,
-		"tooltip-format": "{essid} ({signalStrength}%)\n{ipaddr}",
-		"on-click": "~/.config/waybar/scripts/network"
+		"tooltip-format": "{essid} ({signalStrength}%)\n{ipaddr}\nLeft-click: WiFi Menu",
+		"on-click": "kitty -e ~/.config/waybar/scripts/network menu",
+		"on-click-right": "~/.config/waybar/scripts/network off"
 	},
 
 	"bluetooth": {
 		"format": "",
 		"format-connected": " {num_connections}",
 		"format-disabled": "󰂲",
-		"tooltip-format": "{controller_alias}\t{status}",
-		"tooltip-format-connected": "{device_enumerate}",
-		"on-click": "~/.config/waybar/scripts/bluetooth"
+		"tooltip-format": "{controller_alias}\t{status}\nLeft-click: Bluetooth Menu",
+		"tooltip-format-connected": "{device_enumerate}\nLeft-click: Bluetooth Menu",
+		"on-click": "kitty -e ~/.config/waybar/scripts/bluetooth menu",
+		"on-click-right": "~/.config/waybar/scripts/bluetooth off"
 	},
 
 	"battery": {

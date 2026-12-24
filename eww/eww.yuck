@@ -1,5 +1,8 @@
-;; Desktop Background Widget (Clock, Welcome Message & System Info)
+;; ============================================================================
+;; DESKTOP WIDGETS (Clock/Welcome/GPU, Task Monitor, Quick Controls, Dock, Media)
+;; ============================================================================
 
+;; System & Welcome Polls
 (defpoll time_str :interval "1s" "date '+%H:%M:%S'")
 (defpoll date_str :interval "60s" "date '+%A, %d %B %Y'")
 (defpoll greeting_str :interval "300s" "~/.config/eww/scripts/sysinfo.sh greeting")
@@ -8,92 +11,241 @@
 (defpoll disk_pct :interval "60s" "~/.config/eww/scripts/sysinfo.sh disk")
 (defpoll uptime_str :interval "60s" "~/.config/eww/scripts/sysinfo.sh uptime")
 (defpoll bat_pct :interval "30s" "~/.config/eww/scripts/sysinfo.sh battery")
+
+;; GPU Polls
+(defpoll gpu_name :interval "300s" "~/.config/eww/scripts/gpu.sh name")
+(defpoll gpu_pct :interval "3s" "~/.config/eww/scripts/gpu.sh usage")
+(defpoll gpu_temp :interval "5s" "~/.config/eww/scripts/gpu.sh temp")
+(defpoll gpu_vram :interval "5s" "~/.config/eww/scripts/gpu.sh vram")
+
+;; Task Monitor Polls
 (defpoll task_summary :interval "3s" "~/.config/eww/scripts/tasks.sh summary")
 (defpoll top_tasks :interval "2s" "~/.config/eww/scripts/tasks.sh list")
 
+;; Quick Control Polls
+(defpoll vol_val :interval "2s" "~/.config/eww/scripts/controls.sh vol")
+(defpoll bright_val :interval "2s" "~/.config/eww/scripts/controls.sh bright")
+(defpoll night_state :interval "2s" "~/.config/eww/scripts/controls.sh night")
+(defpoll dnd_state :interval "2s" "~/.config/eww/scripts/controls.sh dnd")
+
+;; Media Polls
+(defpoll media_title :interval "2s" "~/.config/eww/scripts/media.sh title")
+(defpoll media_artist :interval "2s" "~/.config/eww/scripts/media.sh artist")
+(defpoll media_icon :interval "1s" "~/.config/eww/scripts/media.sh status")
+
+
+;; ----------------------------------------------------------------------------
+;; 1. TOP LEFT: Clock + Welcome + System + GPU (with Rounded Border)
+;; ----------------------------------------------------------------------------
 (defwidget desktop_card []
   (box :class "widget-container"
-       :orientation "v"
+       :orientation "h"
        :space-evenly false
        :spacing 14
 
-    ;; Clock & Date
-    (box :class "clock-box" :orientation "v" :space-evenly false :spacing 2
-      (label :class "clock-time" :text time_str :xalign 0 :truncate false :hexpand true)
-      (label :class "clock-date" :text date_str :xalign 0 :truncate false :hexpand true))
+    ;; Left Column: Clock, Welcome, System, GPU, Footer
+    (box :orientation "v"
+         :space-evenly false
+         :spacing 10
+         :hexpand true
 
-    ;; Welcome Message
-    (box :class "welcome-box" :orientation "v" :space-evenly false :spacing 4
-      (label :class "welcome-title" :text greeting_str :halign "start")
-      (label :class "welcome-sub" :text "󰣇  Arch Linux  •  Hyprland" :halign "start"))
+      (box :class "clock-box" :orientation "v" :space-evenly false :spacing 2
+        (label :class "clock-time" :text time_str :xalign 0 :truncate false :hexpand true)
+        (label :class "clock-date" :text date_str :xalign 0 :truncate false :hexpand true))
 
-    ;; System Info
-    (box :class "sys-box" :orientation "v" :space-evenly false :spacing 8
-      (box :class "stat-row" :space-evenly false :spacing 10
-        (label :class "stat-icon cpu" :text "  CPU")
-        (progress :class "stat-bar cpu-bar" :value cpu_pct :hexpand true)
-        (label :class "stat-val" :text "${cpu_pct}%"))
+      (box :class "welcome-box" :orientation "v" :space-evenly false :spacing 3
+        (label :class "welcome-title" :text greeting_str :xalign 0 :truncate false :hexpand true)
+        (label :class "welcome-sub" :text "󰣇  Arch Linux  •  Hyprland" :xalign 0 :truncate false))
 
-      (box :class "stat-row" :space-evenly false :spacing 10
-        (label :class "stat-icon ram" :text "  RAM")
-        (progress :class "stat-bar ram-bar" :value ram_pct :hexpand true)
-        (label :class "stat-val" :text "${ram_pct}%"))
+      (box :class "sys-box" :orientation "v" :space-evenly false :spacing 7
+        (box :class "stat-row" :space-evenly false :spacing 10
+          (label :class "stat-icon cpu" :text "  CPU")
+          (progress :class "stat-bar cpu-bar" :value cpu_pct :hexpand true)
+          (label :class "stat-val" :text "${cpu_pct}%"))
 
-      (box :class "stat-row" :space-evenly false :spacing 10
-        (label :class "stat-icon disk" :text "󰋊  DSK")
-        (progress :class "stat-bar disk-bar" :value disk_pct :hexpand true)
-        (label :class "stat-val" :text "${disk_pct}%"))
+        (box :class "stat-row" :space-evenly false :spacing 10
+          (label :class "stat-icon ram" :text "  RAM")
+          (progress :class "stat-bar ram-bar" :value ram_pct :hexpand true)
+          (label :class "stat-val" :text "${ram_pct}%"))
+
+        (box :class "stat-row" :space-evenly false :spacing 10
+          (label :class "stat-icon disk" :text "󰋊  DSK")
+          (progress :class "stat-bar disk-bar" :value disk_pct :hexpand true)
+          (label :class "stat-val" :text "${disk_pct}%")))
+
+      ;; GPU Section with Rounded Border
+      (box :class "gpu-box" :orientation "v" :space-evenly false :spacing 6
+        (box :space-evenly false
+          (label :class "gpu-title" :text "󰢮  ${gpu_name}" :xalign 0 :hexpand true :truncate false)
+          (label :class "gpu-temp" :text " ${gpu_temp}°C" :xalign 1))
+        (box :class "stat-row" :space-evenly false :spacing 10
+          (label :class "stat-icon gpu" :text "GPU")
+          (progress :class "stat-bar gpu-bar" :value gpu_pct :hexpand true)
+          (label :class "stat-val" :text "${gpu_pct}%"))
+        (label :class "gpu-vram" :text "VRAM: ${gpu_vram}" :xalign 0 :truncate false))
 
       (box :class "footer-row" :space-evenly true
-        (label :class "footer-item" :text "󰅐  ${uptime_str}" :halign "start")
-        (label :class "footer-item" :text "󰁹  ${bat_pct}%" :halign "end")))))
+        (label :class "footer-item" :text "󰅐  ${uptime_str}" :halign "start" :truncate false)
+        (label :class "footer-item" :text "󰁹  ${bat_pct}%" :halign "end" :truncate false)))
+
+    ;; Right Column: Full-height Transparent Mascot (No border)
+    (box :class "mascot-wrap" :valign "fill"
+      (image :path "/home/navaneeth/.config/eww/assets/hyprchan.png"
+             :image-height 430
+             :valign "end"))))
 
 (defwindow desktop-widget
   :monitor 0
-  :geometry (geometry :x "28px"
-                      :y "56px"
-                      :width "360px"
+  :geometry (geometry :x "24px"
+                      :y "54px"
+                      :width "680px"
                       :anchor "top left")
   :stacking "bg"
   :focusable false
   (desktop_card))
 
+
+;; ----------------------------------------------------------------------------
+;; 2. TOP RIGHT: Task Monitor (Half Width & Half Height)
+;; ----------------------------------------------------------------------------
 (defwidget task_monitor_card []
   (box :class "widget-container"
        :orientation "v"
        :space-evenly false
        :spacing 10
 
-    ;; Header
     (box :class "task-header" :space-evenly false
       (label :class "task-title" :text "  Task Monitor" :xalign 0 :hexpand true :truncate false)
-      (button :class "btop-btn" :onclick "kitty -e btop &" "Open btop"))
+      (button :class "btop-btn" :cursor "pointer" :onclick "kitty -e btop &" "Open btop"))
 
     (label :class "task-summary" :text task_summary :xalign 0 :truncate false)
 
-    ;; Table Header
     (box :class "task-cols" :space-evenly false :spacing 8
       (label :class "col-pid" :text "PID" :xalign 0)
       (label :class "col-cmd" :text "PROCESS" :xalign 0 :hexpand true)
       (label :class "col-cpu" :text "CPU%" :xalign 1)
       (label :class "col-mem" :text "MEM%" :xalign 1))
 
-    ;; Top Processes
     (box :class "task-list" :orientation "v" :space-evenly false :spacing 6
       (for proc in top_tasks
         (box :class "task-row" :space-evenly false :spacing 8
           (label :class "col-pid val-pid" :text {proc.pid} :xalign 0)
-          (label :class "col-cmd val-cmd" :text {proc.cmd} :xalign 0 :hexpand true :limit-width 18)
+          (label :class "col-cmd val-cmd" :text {proc.cmd} :xalign 0 :hexpand true :limit-width 22)
           (label :class "col-cpu val-cpu" :text "${proc.cpu}%" :xalign 1)
           (label :class "col-mem val-mem" :text "${proc.mem}%" :xalign 1))))))
 
 (defwindow task-monitor
   :monitor 0
   :geometry (geometry :x "24px"
-                      :y "56px"
-                      :width "48%"
-                      :height "50%"
+                      :y "54px"
+                      :width "46%"
+                      :height "48%"
                       :anchor "top right")
   :stacking "bg"
   :focusable false
   (task_monitor_card))
+
+
+;; ----------------------------------------------------------------------------
+;; 3. BOTTOM LEFT: Quick Control Panel
+;; ----------------------------------------------------------------------------
+(defwidget quick_control_card []
+  (box :class "widget-container"
+       :orientation "v"
+       :space-evenly false
+       :spacing 10
+
+    (label :class "ctrl-header" :text "  Quick Controls" :xalign 0 :truncate false)
+
+    (box :class "slider-row" :space-evenly false :spacing 10
+      (button :class "ctrl-icon-btn vol" :cursor "pointer"
+              :tooltip "Left-click: Sound Settings | Right-click: Mute"
+              :onclick "sh -c 'command -v pavucontrol >/dev/null && pavucontrol || kitty -e alsamixer' &"
+              :onrightclick "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+              "")
+      (scale :class "ctrl-scale vol-scale" :cursor "pointer"
+             :min 0 :max 101 :value vol_val :hexpand true
+             :onchange "wpctl set-volume @DEFAULT_AUDIO_SINK@ {}%")
+      (label :class "stat-val" :text "${vol_val}%"))
+
+    (box :class "slider-row" :space-evenly false :spacing 10
+      (button :class "ctrl-icon-btn bright" :cursor "pointer"
+              :tooltip "Click: Set 50% Brightness"
+              :onclick "brightnessctl set 50%"
+              "")
+      (scale :class "ctrl-scale bright-scale" :cursor "pointer"
+             :min 5 :max 101 :value bright_val :hexpand true
+             :onchange "brightnessctl set {}%")
+      (label :class "stat-val" :text "${bright_val}%"))
+
+    (box :class "toggle-row" :space-evenly true :spacing 8
+      (button :class "ctrl-btn" :cursor "pointer" :onclick "kitty -e ~/.config/waybar/scripts/network menu &" "  WiFi")
+      (button :class "ctrl-btn" :cursor "pointer" :onclick "kitty -e ~/.config/waybar/scripts/bluetooth menu &" "  BT")
+      (button :class "ctrl-btn ${night_state == 'on' ? 'active' : ''}" :cursor "pointer"
+              :onclick "pkill -x hyprsunset || hyprsunset -t 4500 &" "  Night")
+      (button :class "ctrl-btn ${dnd_state == 'on' ? 'active' : ''}" :cursor "pointer"
+              :onclick "dunstctl set-paused toggle" "  DND"))))
+
+(defwindow quick-control
+  :monitor 0
+  :geometry (geometry :x "24px"
+                      :y "20px"
+                      :width "370px"
+                      :anchor "bottom left")
+  :stacking "bg"
+  :focusable false
+  (quick_control_card))
+
+
+;; ----------------------------------------------------------------------------
+;; 4. BOTTOM CENTER: Quick App Launcher Dock
+;; ----------------------------------------------------------------------------
+(defwidget app_dock_card []
+  (box :class "dock-container"
+       :orientation "h"
+       :space-evenly true
+       :spacing 10
+    (button :class "dock-btn" :cursor "pointer" :tooltip "Terminal (Kitty)" :onclick "kitty &" "")
+    (button :class "dock-btn" :cursor "pointer" :tooltip "Google Chrome" :onclick "google-chrome-stable &" "")
+    (button :class "dock-btn" :cursor "pointer" :tooltip "Files (Thunar)" :onclick "thunar &" "")
+    (button :class "dock-btn" :cursor "pointer" :tooltip "Antigravity IDE" :onclick "antigravity-ide &" "")
+    (button :class "dock-btn" :cursor "pointer" :tooltip "Apps (Rofi)" :onclick "rofi -show drun -theme ~/.config/rofi/theme.rasi &" "")
+    (button :class "dock-btn" :cursor "pointer" :tooltip "Power Menu" :onclick "wlogout -b 6 &" "")))
+
+(defwindow app-dock
+  :monitor 0
+  :geometry (geometry :x "0px"
+                      :y "20px"
+                      :anchor "bottom center")
+  :stacking "bg"
+  :focusable false
+  (app_dock_card))
+
+
+;; ----------------------------------------------------------------------------
+;; 5. BOTTOM RIGHT: Small Music / Media Player
+;; ----------------------------------------------------------------------------
+(defwidget media_card []
+  (box :class "widget-container media-box"
+       :orientation "h"
+       :space-evenly false
+       :spacing 12
+
+    (box :class "media-info" :orientation "v" :space-evenly false :hexpand true :spacing 2
+      (label :class "media-title" :text media_title :xalign 0 :limit-width 22 :truncate false)
+      (label :class "media-artist" :text media_artist :xalign 0 :limit-width 24 :truncate false))
+
+    (box :class "media-controls" :orientation "h" :space-evenly false :spacing 6
+      (button :class "media-btn" :cursor "pointer" :onclick "playerctl previous" "")
+      (button :class "media-btn play" :cursor "pointer" :onclick "playerctl play-pause" media_icon)
+      (button :class "media-btn" :cursor "pointer" :onclick "playerctl next" ""))))
+
+(defwindow media-player
+  :monitor 0
+  :geometry (geometry :x "24px"
+                      :y "20px"
+                      :width "350px"
+                      :anchor "bottom right")
+  :stacking "bg"
+  :focusable false
+  (media_card))
