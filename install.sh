@@ -282,7 +282,6 @@ OFFICIAL_PACKAGES=(
     libnotify
     xdg-user-dirs
     dunst
-    mako
     swayosd
     btop
 
@@ -461,7 +460,6 @@ CONFIG_FOLDERS=(
     "dunst"
     "wlogout"
     "eww"
-    "mako"
     "swappy"
     "btop"
 )
