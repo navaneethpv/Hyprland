@@ -16,8 +16,7 @@ else
             while IFS= read -r -d '' file; do
                 filename=$(basename "$file")
                 # Exclude avatars, lockscreens, or temp files
-                if [[ "$filename" != "avatar."* ]] && [[ "$filename" != "current_wallpaper"* ]]; then
-                # if [[ "$filename" != "avatar."* ]] && [[ "$filename" != "current_wallpaper"* ]] && [[ "$filename" != "lockscreen."* ]]; then
+                if [[ "$filename" != "avatar."* ]] && [[ "$filename" != "current_wallpaper"* ]] && [[ "$filename" != "lockscreen."* ]]; then
                     real_file="$(realpath "$file")"
                     # Avoid duplicates
                     if [[ ! " ${IMAGES[*]} " =~ " ${real_file} " ]]; then
@@ -63,6 +62,7 @@ if command -v hyprctl >/dev/null 2>&1; then
         hyprpaper &
         sleep 0.2
     fi
+    hyprctl hyprpaper preload "$TARGET" 2>/dev/null || true
     hyprctl hyprpaper wallpaper ",$TARGET" 2>/dev/null || true
 fi
 

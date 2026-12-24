@@ -58,6 +58,7 @@ local menu = "rofi -show drun -theme ~/.config/rofi/theme.rasi"
     hl.exec_cmd("hypridle &")
     hl.exec_cmd("mako &")
     hl.exec_cmd("swayosd-server &")
+    hl.exec_cmd("~/.config/hypr/scripts/power-mode.sh &")
     
 end)
 
@@ -284,16 +285,12 @@ hl.bind("ALT + G", hl.dsp.exec_cmd("google-chrome-stable"))
 hl.bind("ALT + V", hl.dsp.exec_cmd("antigravity-ide"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("google-chrome-stable https://chatgpt.com/"))
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
-
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(
-    "if pgrep -x qs >/dev/null; then pkill -x qs; else qs -p ~/.config/quickshell/developer-mac -d; fi"
-))
 
 -- Toggle Waybar
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
@@ -305,10 +302,10 @@ hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/change_wallp
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
 -- Lock + suspend
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock && systemctl suspend"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock & sleep 0.5 && systemctl suspend"))
 
 -- Lid Switch (Lock & Suspend when laptop lid is closed)
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("hyprlock && systemctl suspend"), { locked = true })
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("hyprlock & sleep 0.5 && systemctl suspend"), { locked = true })
 
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 

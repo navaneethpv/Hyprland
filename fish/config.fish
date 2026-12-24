@@ -1,9 +1,8 @@
 if status is-interactive
     # Commands to run in interactive sessions can go here
+    fastfetch
+    echo
 end
-
-fastfetch
-echo
 
 function fish_prompt
     set_color cba6f7
@@ -12,8 +11,8 @@ function fish_prompt
     set_color normal
     echo -n ' > '
 end
-export PATH="$HOME/.local/bin:$PATH"
+fish_add_path ~/.local/bin
 
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
-set --export PATH $BUN_INSTALL/bin $PATH
+fish_add_path "$BUN_INSTALL/bin"
