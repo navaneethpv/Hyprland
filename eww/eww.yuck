@@ -224,7 +224,7 @@
        :orientation "h"
        :space-evenly true
        :spacing 10
-    (button :class "dock-btn" :cursor "pointer" :tooltip "Terminal (Kitty)" :onclick "kitty &" "")
+    (button :class "dock-btn" :cursor "pointer" :tooltip "Terminal (Kitty)" :onclick "kitty &" "󰆍")
     (button :class "dock-btn" :cursor "pointer" :tooltip "Google Chrome" :onclick "google-chrome-stable &" "")
     (button :class "dock-btn" :cursor "pointer" :tooltip "Files (Thunar)" :onclick "thunar &" "")
     (button :class "dock-btn" :cursor "pointer" :tooltip "Antigravity IDE" :onclick "antigravity-ide &" "")
