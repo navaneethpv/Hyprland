@@ -61,19 +61,19 @@
     per_monitor_dpi = true
 
 [urgency_low]
-    background = "#11111be6"
-    foreground = "#cdd6f4"
-    frame_color = "#45475a"
+    background = "#13131ae6"
+    foreground = "#c0caf5"
+    frame_color = "#414868"
     timeout = 3
 
 [urgency_normal]
-    background = "#11111be6"
-    foreground = "#cdd6f4"
-    frame_color = "#cba6f7"
+    background = "#13131ae6"
+    foreground = "#c0caf5"
+    frame_color = "#7aa2f7"
     timeout = 4
 
 [urgency_critical]
-    background = "#1e1e2e"
-    foreground = "#f38ba8"
-    frame_color = "#f38ba8"
+    background = "#1a1b26"
+    foreground = "#f7768e"
+    frame_color = "#f7768e"
     timeout = 0

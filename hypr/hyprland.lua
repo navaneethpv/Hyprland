@@ -117,8 +117,8 @@ general = {
     border_size = 2,
 
     col = {
-        active_border = "rgba(cba6f7ee)",
-        inactive_border = "rgba(45475aaa)",
+        active_border = "rgba(7aa2f7ee)",
+        inactive_border = "rgba(414868aa)",
     },
 
     resize_on_border = false,
@@ -309,6 +309,7 @@ hl.bind(mainMod .. " + BackSpace", hl.dsp.exec_cmd("wlogout -b 6"))
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("rofi -show window -theme ~/.config/rofi/theme.rasi"))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("pkill -x hyprsunset || hyprsunset -t 4500 &"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switcher.sh"))
 
 -- Change Wallpaper
 hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/change_wallpaper.sh"))

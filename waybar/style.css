@@ -5,7 +5,7 @@
 * { all: initial; }
 
 @import "styles/fonts/commit-mono-nerd.css";
-@import "styles/themes/catppuccin-mocha.css";
+@import "styles/themes/tokyo-night.css";
 
 * {
 	color: @fg;
