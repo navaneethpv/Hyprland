@@ -12,11 +12,14 @@
 }
 
 #waybar {
-	background-color: @shadow;
+	background-color: transparent;
 }
 #waybar > box {
-	margin: 3px;
-	background-color: @bg-0;
+	margin: 6px 10px 0px 10px;
+	padding: 2px 6px;
+	border-radius: 14px;
+	border: 1px solid alpha(@mauve, 0.35);
+	background-color: alpha(@bg-0, 0.92);
 }
 
 /* Vertically align modules */
@@ -28,10 +31,19 @@ button {
 	border-radius: 16px;
 	padding: 0 10px;
 	min-width: 16px;
+	transition: all 0.3s cubic-bezier(0.55, -0.68, 0.48, 1.682);
 }
 button:hover {
 	background-color: @hover-bg;
 	color: @hover-fg;
+}
+
+#workspaces button.active {
+	background-color: @mauve;
+	color: @bg-0;
+	padding: 0 14px;
+	margin: 2px 3px;
+	border-radius: 12px;
 }
 
 tooltip {

@@ -227,6 +227,9 @@ OFFICIAL_PACKAGES=(
     hyprpaper
     hyprlock
     hypridle
+    hyprsunset
+    hyprpicker
+    wlogout
     xdg-desktop-portal-hyprland
     qt5-wayland
     qt6-wayland
@@ -277,6 +280,7 @@ OFFICIAL_PACKAGES=(
     pacman-contrib
     libnotify
     xdg-user-dirs
+    dunst
     mako
     swayosd
     btop
@@ -451,6 +455,8 @@ CONFIG_FOLDERS=(
     "fastfetch"
     "fish"
     "walpaper"
+    "dunst"
+    "wlogout"
     "mako"
     "swappy"
     "btop"
