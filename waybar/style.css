@@ -1,47 +1,164 @@
-/*
- * Ignore GTK theme
- * https://github.com/Alexays/Waybar/issues/1351
- */
-* { all: initial; }
+* {
+	all: initial;
+	font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+	font-size: 12.5px;
+	font-weight: 600;
+}
 
-@import "styles/fonts/commit-mono-nerd.css";
 @import "styles/themes/catppuccin-mocha.css";
 
-* {
-	color: @fg;
+window#waybar {
+	background-color: transparent;
+	color: @text;
 }
 
-#waybar {
-	background-color: @shadow;
-}
-#waybar > box {
-	margin: 3px;
-	background-color: @bg-0;
-}
-
-/* Vertically align modules */
-.module {
-	margin-bottom: -1px;
-}
-
-button {
+#left-pill,
+#center-pill,
+#right-pill {
+	background-color: alpha(@crust, 0.92);
+	border: 1px solid alpha(@mauve, 0.30);
 	border-radius: 16px;
-	padding: 0 10px;
-	min-width: 16px;
+	margin: 6px 8px 0px 8px;
+	padding: 2px 10px;
 }
-button:hover {
-	background-color: @hover-bg;
-	color: @hover-fg;
+
+#workspaces {
+	margin-right: 4px;
+}
+
+#workspaces button {
+	padding: 0 8px;
+	margin: 3px 2px;
+	color: @subtext0;
+	background: transparent;
+	border-radius: 12px;
+	transition: all 0.3s cubic-bezier(0.55, -0.68, 0.48, 1.682);
+}
+
+#workspaces button.active {
+	background-color: @mauve;
+	color: @crust;
+	padding: 0 14px;
+}
+
+#workspaces button:hover {
+	background-color: @surface0;
+	color: @text;
+}
+
+#workspaces button.urgent {
+	background-color: @red;
+	color: @crust;
+}
+
+#window {
+	padding: 0 8px;
+	color: @subtext1;
+}
+
+#clock,
+#cpu,
+#memory,
+#temperature,
+#custom-clipboard,
+#custom-update,
+#tray,
+#backlight,
+#mpris,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#custom-power {
+	padding: 0 8px;
+	color: @text;
+}
+
+#clock {
+	color: @lavender;
+}
+
+#cpu {
+	color: @blue;
+}
+
+#memory {
+	color: @green;
+}
+
+#temperature {
+	color: @peach;
+}
+
+#temperature.critical {
+	color: @red;
+}
+
+#custom-clipboard {
+	color: @mauve;
+}
+
+#backlight {
+	color: @yellow;
+}
+
+#mpris {
+	color: @mauve;
+}
+
+#pulseaudio {
+	color: @sapphire;
+}
+
+#pulseaudio.muted {
+	color: @overlay0;
+}
+
+#network {
+	color: @teal;
+}
+
+#network.disconnected {
+	color: @overlay0;
+}
+
+#bluetooth {
+	color: @blue;
+}
+
+#bluetooth.disabled {
+	color: @overlay0;
+}
+
+#battery {
+	color: @green;
+}
+
+#battery.warning:not(.charging) {
+	color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+	color: @red;
+}
+
+#custom-power {
+	color: @red;
+	padding-left: 10px;
+	padding-right: 8px;
+}
+
+#custom-power:hover {
+	color: @peach;
 }
 
 tooltip {
-	border: 2px solid @br;
-	background-color: @bg-0;
-}
-tooltip > box {
-	padding: 0 6px;
+	background-color: @base;
+	border: 1px solid @mauve;
+	border-radius: 10px;
 }
 
-@import "styles/dividers.css";
-@import "styles/modules.css";
-@import "styles/states.css";
+tooltip label {
+	color: @text;
+	padding: 4px 8px;
+}

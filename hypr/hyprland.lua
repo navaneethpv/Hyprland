@@ -56,9 +56,11 @@ local menu = "rofi -show drun -theme ~/.config/rofi/theme.rasi"
     hl.exec_cmd("wl-paste --type text --watch cliphist store &")
     hl.exec_cmd("wl-paste --type image --watch cliphist store &")
     hl.exec_cmd("hypridle &")
-    hl.exec_cmd("mako &")
+    hl.exec_cmd("dunst &")
+    hl.exec_cmd("hyprsunset &")
     hl.exec_cmd("swayosd-server &")
     hl.exec_cmd("~/.config/hypr/scripts/power-mode.sh &")
+    hl.exec_cmd("eww daemon && eww open-many desktop-widget task-monitor quick-control app-dock media-player dev-monitor &")
     
 end)
 
@@ -110,29 +112,36 @@ end
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
 general = {
-    gaps_in = 3,
-    gaps_out = 2,
+    gaps_in = 4,
+    gaps_out = 8,
 
-    border_size = 1,
+    border_size = 2,
 
     col = {
-        active_border = "rgba(cba6f7ee)",
-        inactive_border = "rgba(45475aaa)",
+        active_border = "rgba(7aa2f7ee)",
+        inactive_border = "rgba(414868aa)",
     },
 
     resize_on_border = false,
     allow_tearing = false,
 
+    snap = {
+        enabled = true,
+        respect_gaps = true,
+    },
+
     layout = "dwindle",
 },
 
     decoration = {
-        rounding       = 1,
+        rounding       = 10,
         rounding_power = 2,
 
-        -- Change transparency of focused and unfocused windows
-        active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+        -- HyDE translucent glass opacity
+        active_opacity     = 0.90,
+        inactive_opacity   = 0.75,
+        fullscreen_opacity = 1.0,
+        dim_special        = 0.3,
 
         shadow = {
             enabled      = true,
@@ -141,12 +150,13 @@ general = {
             color        = 0xee1a1a1a,
         },
 
-       blur = {
-    enabled   = true,
-    size      = 6,
-    passes    = 3,
-    vibrancy  = 0.1696,
-}
+        blur = {
+            enabled  = true,
+            size     = 8,
+            passes   = 3,
+            vibrancy = 0.2,
+            special  = true,
+        }
     },
 
     animations = {
@@ -154,51 +164,45 @@ general = {
     },
 })
 
--- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
-hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
-hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
-hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
-hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
+-- HyDE macOS-like smooth curves and animations
+hl.curve("macOpen",   { type = "spring", mass = 1, stiffness = 110, dampening = 16 })
+hl.curve("macBounce", { type = "spring", mass = 1, stiffness = 80,  dampening = 10 })
+hl.curve("macSmooth", { type = "bezier", points = { {0.25, 0.1}, {0.25, 1.0} } })
 
--- Default springs
-hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, dampening = 24.21279333 })
-
-hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
+hl.animation({ leaf = "global",        enabled = true, speed = 8,  bezier = "default" })
+hl.animation({ leaf = "border",        enabled = true, speed = 1,  bezier = "default" })
+hl.animation({ leaf = "borderangle",   enabled = true, speed = 30, bezier = "default", style = "once" })
+hl.animation({ leaf = "windows",       enabled = true, speed = 8,  spring = "macOpen",   style = "popin 90%" })
+hl.animation({ leaf = "windowsIn",     enabled = true, speed = 8,  spring = "macOpen",   style = "popin 90%" })
+hl.animation({ leaf = "windowsOut",    enabled = true, speed = 7,  spring = "macBounce", style = "popin 90%" })
+hl.animation({ leaf = "windowsMove",   enabled = true, speed = 5,  bezier = "macSmooth", style = "slide" })
+hl.animation({ leaf = "fade",          enabled = true, speed = 8,  bezier = "default" })
+hl.animation({ leaf = "fadeIn",        enabled = true, speed = 8,  bezier = "default" })
+hl.animation({ leaf = "fadeOut",       enabled = true, speed = 8,  bezier = "default" })
+hl.animation({ leaf = "layers",        enabled = true, speed = 8,  bezier = "default" })
+hl.animation({ leaf = "layersIn",      enabled = true, speed = 8,  bezier = "default" })
+hl.animation({ leaf = "layersOut",     enabled = true, speed = 8,  bezier = "default" })
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 6,  bezier = "macSmooth", style = "slidefade 20%" })
+hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 6,  bezier = "macSmooth", style = "slidefade 20%" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 6,  bezier = "macSmooth", style = "slidefade 20%" })
+hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,  bezier = "default" })
 
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
--- uncomment all if you wish to use that.
--- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
--- hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
--- hl.window_rule({
---     name  = "no-gaps-wtv1",
---     match = { float = false, workspace = "w[tv1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
--- hl.window_rule({
---     name  = "no-gaps-f1",
---     match = { float = false, workspace = "f[1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
+hl.window_rule({
+    name  = "no-gaps-wtv1",
+    match = { float = false, workspace = "w[tv1]" },
+    border_size = 0,
+    rounding    = 0,
+})
+hl.window_rule({
+    name  = "no-gaps-f1",
+    match = { float = false, workspace = "f[1]" },
+    border_size = 0,
+    rounding    = 0,
+})
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
@@ -229,8 +233,13 @@ hl.config({
 hl.config({
   misc = {
     force_default_wallpaper = 0,
-    disable_hyprland_logo = true
-},
+    disable_hyprland_logo = true,
+    disable_splash_rendering = true,
+    allow_session_lock_restore = true,
+  },
+  xwayland = {
+    force_zero_scaling = true,
+  },
 })
 
 
@@ -294,6 +303,17 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 -- Toggle Waybar
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
+
+-- HyDE New Feature Bindings
+hl.bind(mainMod .. " + BackSpace", hl.dsp.exec_cmd("wlogout -b 6"))
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("rofi -show window -theme ~/.config/rofi/theme.rasi"))
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("pkill -x hyprsunset || hyprsunset -t 4500 &"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/theme-switcher.sh"))
+hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("eww open --toggle desktop-widget"))
+hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("eww open --toggle task-monitor"))
+hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd("eww open --toggle dev-monitor"))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("~/.config/hypr/scripts/project-launcher.sh"))
 
 -- Change Wallpaper
 hl.bind("CTRL + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/change_wallpaper.sh"))
@@ -421,13 +441,31 @@ hl.window_rule({
     no_focus = true,
 })
 
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
+-- HyDE Layer Rules (Blurred glass effect for Waybar, Rofi, Dunst, Wlogout)
+hl.layer_rule({
+    name  = "hyde_layer_blur",
+    match = { namespace = "^(rofi|notifications|waybar|logout_dialog)$" },
+    blur  = true,
+})
+
+hl.layer_rule({
+    name         = "hyde_layer_ignore_alpha",
+    match        = { namespace = "^(rofi|notifications|waybar|selection)$" },
+    ignore_alpha = 0,
+})
+
+hl.layer_rule({
+    name    = "hyde_layer_no_anim",
+    match   = { namespace = "^selection$" },
+    no_anim = true,
+})
+
+-- Chrome opacity rule (keep crisp readability while keeping subtle glass feel)
+hl.window_rule({
+    name    = "chrome-opacity",
+    match   = { class = "^(google-chrome|Google-chrome)$" },
+    opacity = "0.96 0.90",
+})
 
 -- Hyprland-run windowrule
 hl.window_rule({

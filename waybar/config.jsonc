@@ -1,75 +1,190 @@
 {
-	"mode": "dock",
-	"position": "top",
 	"layer": "top",
-	"width": 0,
-	"height": 0,
-	"margin": 0,
-	"spacing": 0,
+	"position": "top",
+	"mode": "dock",
+	"exclusive": true,
+	"passthrough": false,
 	"reload_style_on_change": true,
-
-	"include": [
-		"~/.config/waybar/modules/custom/*.jsonc",
-		"~/.config/waybar/modules/hyprland/*.jsonc",
-		// "~/.config/waybar/modules/optional/*.jsonc",
-		"~/.config/waybar/modules/*.jsonc"
-	],
+	"height": 38,
 
 	"modules-left": [
-		"custom/user",
-
-		"custom/left#bg-1",
-		"hyprland/workspaces",
-		"custom/right#bg-1",
-
-		"hyprland/window"
+		"group/left-pill"
 	],
 
 	"modules-center": [
-		"hyprland/language",
-
-		"custom/left#bg-1",
-		"temperature",
-
-		"custom/left#bg-2",
-		"memory",
-
-		"custom/left#bg-3",
-		"cpu",
-		"custom/left#inverse",
-
-		"custom/left#accent",
-		"custom/distro",
-		"custom/right#accent",
-
-		"custom/right#inverse",
-		"idle_inhibitor",
-		"clock#time",
-		"custom/right#bg-3",
-
-		"clock#date",
-		"custom/right#bg-2",
-
-		"network",
-		"bluetooth",
-		"custom/update",
-		"custom/clipboard",
-		"custom/right#bg-1"
+		"group/center-pill"
 	],
 
 	"modules-right": [
-		"mpris",
+		"group/right-pill"
+	],
 
-		"custom/left#bg-1",
-		"group/pulseaudio",
+	"group/left-pill": {
+		"orientation": "inherit",
+		"modules": [
+			"hyprland/workspaces",
+			"hyprland/window"
+		]
+	},
 
-		"custom/left#bg-2",
-		"backlight",
+	"group/center-pill": {
+		"orientation": "inherit",
+		"modules": [
+			"clock",
+			"group/sys-drawer"
+		]
+	},
 
-		"custom/left#bg-3",
-		"battery",
-		"custom/left#inverse",
+	"group/sys-drawer": {
+		"orientation": "inherit",
+		"drawer": {
+			"transition-duration": 350,
+			"children-class": "drawer-child",
+			"transition-left-to-right": true
+		},
+		"modules": [
+			"cpu",
+			"memory",
+			"temperature",
+			"custom/clipboard",
+			"custom/update"
+		]
+	},
 
-		"custom/power"
-	]
+	"group/right-pill": {
+		"orientation": "inherit",
+		"modules": [
+			"tray",
+			"backlight",
+			"mpris",
+			"pulseaudio",
+			"network",
+			"bluetooth",
+			"battery",
+			"custom/power"
+		]
+	},
+
+	"hyprland/workspaces": {
+		"format": "{id}",
+		"on-click": "activate",
+		"sort-by-number": true,
+		"persistent-workspaces": {
+			"*": 4
+		}
+	},
+
+	"hyprland/window": {
+		"format": "{title}",
+		"max-length": 32,
+		"separate-outputs": true
+	},
+
+	"clock": {
+		"format": " {:%H:%M  •  %a %d}",
+		"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+	},
+
+	"cpu": {
+		"format": " {usage}%",
+		"interval": 3,
+		"on-click": "kitty -e btop"
+	},
+
+	"memory": {
+		"format": " {percentage}%",
+		"interval": 5,
+		"on-click": "kitty -e btop"
+	},
+
+	"temperature": {
+		"format": " {temperatureC}°C",
+		"critical-threshold": 80
+	},
+
+	"custom/clipboard": {
+		"format": "󰅌",
+		"tooltip-format": "Clipboard (Super+H)",
+		"on-click": "~/.config/hypr/scripts/clipboard.sh",
+		"on-click-right": "~/.config/hypr/scripts/clipboard.sh --wipe"
+	},
+
+	"custom/update": {
+		"exec": "~/.config/waybar/scripts/update data",
+		"return-type": "json",
+		"interval": 3600,
+		"signal": 1,
+		"on-click": "kitty -e ~/.config/waybar/scripts/update",
+		"on-click-right": "pkill -RTMIN+1 waybar"
+	},
+
+	"tray": {
+		"icon-size": 15,
+		"spacing": 8
+	},
+
+	"backlight": {
+		"format": " {percent}%",
+		"tooltip": false
+	},
+
+	"mpris": {
+		"format": "{status_icon}",
+		"status-icons": {
+			"playing": "",
+			"paused": ""
+		},
+		"tooltip-format": "{title} — {artist}\nClick: Play/Pause",
+		"on-click": "playerctl play-pause",
+		"on-click-right": "playerctl next"
+	},
+
+	"pulseaudio": {
+		"format": "{icon} {volume}%",
+		"format-muted": "󰝟 Muted",
+		"format-icons": {
+			"default": ["", "", ""]
+		},
+		"on-click": "sh -c 'command -v pavucontrol >/dev/null && pavucontrol || kitty -e alsamixer'",
+		"on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+		"tooltip-format": "Left-click: Sound Settings\nRight-click: Mute/Unmute"
+	},
+
+	"network": {
+		"format-wifi": "  {essid}",
+		"format-ethernet": "󰈀  Wired",
+		"format-disconnected": "󰖪  Offline",
+		"max-length": 16,
+		"tooltip-format": "{essid} ({signalStrength}%)\n{ipaddr}\nLeft-click: WiFi Menu",
+		"on-click": "kitty -e ~/.config/waybar/scripts/network menu",
+		"on-click-right": "~/.config/waybar/scripts/network off"
+	},
+
+	"bluetooth": {
+		"format": "",
+		"format-connected": " {num_connections}",
+		"format-disabled": "󰂲",
+		"tooltip-format": "{controller_alias}\t{status}\nLeft-click: Bluetooth Menu",
+		"tooltip-format-connected": "{device_enumerate}\nLeft-click: Bluetooth Menu",
+		"on-click": "kitty -e ~/.config/waybar/scripts/bluetooth menu",
+		"on-click-right": "~/.config/waybar/scripts/bluetooth off"
+	},
+
+	"battery": {
+		"states": {
+			"warning": 30,
+			"critical": 15
+		},
+		"format": "{icon} {capacity}%",
+		"format-charging": "󰂄 {capacity}%",
+		"format-icons": ["", "", "", "", ""],
+		"tooltip-format": "{timeTo}"
+	},
+
+	"custom/power": {
+		"format": "",
+		"on-click": "wlogout -b 6",
+		"on-click-right": "kitty -e ~/.config/waybar/scripts/power",
+		"tooltip-format": "Power Menu"
+	}
 }

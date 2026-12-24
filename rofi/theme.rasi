@@ -6,23 +6,23 @@ configuration {
 }
 
 * {
-    bg:        #1e1e2e;
-    surface:   #181825;
-    text:      #cdd6f4;
-    subtext:   #a6adc8;
-    mauve:     #cba6f7;
-    border:    #45475a;
-    selected:  #313244;
+    bg:        #13131ae6;
+    surface:   #1a1b26ff;
+    text:      #c0caf5ff;
+    subtext:   #9aa5ceff;
+    mauve:     #7aa2f7ff;
+    border:    #7aa2f7ff;
+    selected:  #bb9af7ff;
 
     background-color: transparent;
     text-color: @text;
 }
 
 window {
-    width: 520px;
-    border: 1px;
+    width: 560px;
+    border:    #7aa2f7ff;
     border-color: @border;
-    border-radius: 10px;
+    border-radius: 14px;
     background-color: @bg;
     padding: 20px;
 }
@@ -35,7 +35,7 @@ mainbox {
 
 inputbar {
     background-color: @surface;
-    border: 1px;
+    border:    #7aa2f7ff;
     border-color: @border;
     border-radius: 7px;
     padding: 10px 14px;
@@ -79,7 +79,7 @@ element alternate {
 
 element selected {
     background-color: @selected;
-    text-color: @mauve;
+    text-color: #13131aff;
 }
 
 element-text {

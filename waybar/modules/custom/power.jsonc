@@ -1,7 +1,8 @@
 {
 	"custom/power": {
 		"format": "󰤄",
-		"on-click": "kitty -e ~/.config/waybar/scripts/power",
-		"tooltip-format": "Power Menu"
+		"on-click": "wlogout -b 6",
+		"on-click-right": "kitty -e ~/.config/waybar/scripts/power",
+		"tooltip-format": "Power Menu (Left-click: wlogout, Right-click: CLI)"
 	}
 }

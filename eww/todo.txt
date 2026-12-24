@@ -1,0 +1,3 @@
+• Review dotfiles & push hyde-design
+• Test Hyprland dev workflow
+• Check active ports & Docker

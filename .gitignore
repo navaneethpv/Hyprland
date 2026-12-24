@@ -49,3 +49,8 @@ History-journal
 # Fish shell history
 fish/fish_history
 
+# Runtime state files
+hypr/gpu/mode
+walpaper/current_wallpaper
+walpaper/wallpaper.jpg
+

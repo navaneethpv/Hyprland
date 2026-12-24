@@ -227,6 +227,9 @@ OFFICIAL_PACKAGES=(
     hyprpaper
     hyprlock
     hypridle
+    hyprsunset
+    hyprpicker
+    wlogout
     xdg-desktop-portal-hyprland
     qt5-wayland
     qt6-wayland
@@ -245,6 +248,7 @@ OFFICIAL_PACKAGES=(
     alacritty
     fish
     zsh
+    starship
 
     # --- GUI Applications ---
     thunar
@@ -277,6 +281,7 @@ OFFICIAL_PACKAGES=(
     pacman-contrib
     libnotify
     xdg-user-dirs
+    dunst
     mako
     swayosd
     btop
@@ -311,6 +316,7 @@ AUR_PACKAGES=(
     mpvpaper
     apple_cursor
     otf-commit-mono-nerd
+    eww
 )
 
 # Detect and configure GPU drivers
@@ -450,7 +456,11 @@ CONFIG_FOLDERS=(
     "kitty"
     "fastfetch"
     "fish"
+    "starship"
     "walpaper"
+    "dunst"
+    "wlogout"
+    "eww"
     "mako"
     "swappy"
     "btop"
@@ -500,6 +510,19 @@ setup_symlinks() {
         ln -sfn "$src" "$dest"
         log_success "Linked $folder"
     done
+
+    # Symlink chrome-flags.conf if present
+    local chrome_flags_src="$DOTFILES_DIR/chrome/chrome-flags.conf"
+    local chrome_flags_dest="$CONFIG_DIR/chrome-flags.conf"
+    if [[ -f "$chrome_flags_src" ]]; then
+        if [[ -L "$chrome_flags_dest" && "$(readlink -f "$chrome_flags_dest")" == "$(readlink -f "$chrome_flags_src")" ]]; then
+            log_skip "$chrome_flags_dest -> already correctly linked"
+        else
+            [[ -e "$chrome_flags_dest" || -L "$chrome_flags_dest" ]] && rm -f "$chrome_flags_dest"
+            ln -sfn "$chrome_flags_src" "$chrome_flags_dest"
+            log_success "Linked chrome-flags.conf"
+        fi
+    fi
 
     # Ensure helper scripts are executable
     if [[ -d "$DOTFILES_DIR/hypr/scripts" ]]; then
