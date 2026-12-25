@@ -112,7 +112,7 @@
       ;; (image :path "/home/navaneeth/.config/eww/assets/hyprchan.png"
       ;;        :image-height 430
       ;;        :valign "end")
-      (image :path "/home/navaneeth/.config/eww/assets/ironman.png"
+      (image :path "/home/navaneeth/.config/eww/assets/ironman-fly.gif"
              :image-height 340
              :valign "center"))))
 

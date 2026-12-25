@@ -277,6 +277,7 @@ OFFICIAL_PACKAGES=(
     bluez-utils
     networkmanager
     power-profiles-daemon
+    zram-generator
     gnome-keyring
     pacman-contrib
     libnotify
