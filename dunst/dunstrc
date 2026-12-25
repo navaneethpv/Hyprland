@@ -15,15 +15,15 @@
     progress_bar_corner_radius = 4
 
     indicate_hidden = yes
-    transparency = 10
+    transparency = 20
     separator_height = 2
     padding = 12
-    horizontal_padding = 12
+    horizontal_padding = 14
     text_icon_padding = 12
     frame_width = 2
     gap_size = 6
-    corner_radius = 10
-    icon_corner_radius = 8
+    corner_radius = 14
+    icon_corner_radius = 10
 
     separator_color = frame
     sort = yes
@@ -61,19 +61,19 @@
     per_monitor_dpi = true
 
 [urgency_low]
-    background = "#13131ae6"
-    foreground = "#c0caf5"
-    frame_color = "#414868"
-    timeout = 3
+    background = "#181926cc"
+    foreground = "#cad3f5"
+    frame_color = "#494d64"
+    timeout = 2
 
 [urgency_normal]
-    background = "#13131ae6"
-    foreground = "#c0caf5"
-    frame_color = "#7aa2f7"
-    timeout = 4
+    background = "#181926cc"
+    foreground = "#cad3f5"
+    frame_color = "#c6a0f6"
+    timeout = 2
 
 [urgency_critical]
-    background = "#1a1b26"
-    foreground = "#f7768e"
-    frame_color = "#f7768e"
-    timeout = 0
+    background = "#24273acc"
+    foreground = "#ed8796"
+    frame_color = "#ed8796"
+    timeout = 2

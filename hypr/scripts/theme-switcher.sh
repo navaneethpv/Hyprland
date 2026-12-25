@@ -83,9 +83,9 @@ fi
 
 # 4. Dunst colors
 if [ -f "$DUNST_RC" ]; then
-    sed -i -E "/^\[urgency_low\]/,/^\[/{s|background = .*|background = \"${BG}e6\"|; s|foreground = .*|foreground = \"${FG}\"|; s|frame_color = .*|frame_color = \"${INACTIVE}\"|}" "$DUNST_RC"
-    sed -i -E "/^\[urgency_normal\]/,/^\[/{s|background = .*|background = \"${BG}e6\"|; s|foreground = .*|foreground = \"${FG}\"|; s|frame_color = .*|frame_color = \"${ACCENT}\"|}" "$DUNST_RC"
-    sed -i -E "/^\[urgency_critical\]/,/^$/{s|background = .*|background = \"${SURFACE}\"|; s|foreground = .*|foreground = \"${CRIT}\"|; s|frame_color = .*|frame_color = \"${CRIT}\"|}" "$DUNST_RC"
+    sed -i -E "/^\[urgency_low\]/,/^\[/{s|background = .*|background = \"${BG}cc\"|; s|foreground = .*|foreground = \"${FG}\"|; s|frame_color = .*|frame_color = \"${INACTIVE}\"|}" "$DUNST_RC"
+    sed -i -E "/^\[urgency_normal\]/,/^\[/{s|background = .*|background = \"${BG}cc\"|; s|foreground = .*|foreground = \"${FG}\"|; s|frame_color = .*|frame_color = \"${ACCENT}\"|}" "$DUNST_RC"
+    sed -i -E "/^\[urgency_critical\]/,/^$/{s|background = .*|background = \"${SURFACE}cc\"|; s|foreground = .*|foreground = \"${CRIT}\"|; s|frame_color = .*|frame_color = \"${CRIT}\"|}" "$DUNST_RC"
     if pgrep -x dunst >/dev/null 2>&1; then
         pkill -x dunst && dunst &
     fi

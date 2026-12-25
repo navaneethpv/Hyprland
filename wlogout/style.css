@@ -9,10 +9,10 @@ window {
 }
 
 button {
-    color: #c0caf5;
-    background-color: #1a1b26;
+    color: #cad3f5;
+    background-color: #24273a;
     outline-style: none;
-    border: 2px solid #414868;
+    border: 2px solid #494d64;
     background-repeat: no-repeat;
     background-position: center;
     background-size: 22%;
@@ -31,9 +31,9 @@ button:active {
 }
 
 button:hover {
-    background-color: #13131a;
-    color: #13131a;
-    border-color: #7aa2f7;
+    background-color: #181926;
+    color: #181926;
+    border-color: #c6a0f6;
     background-size: 32%;
     border-radius: 24px;
 }

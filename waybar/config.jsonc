@@ -165,10 +165,12 @@
 		"format-wifi": "  {essid}",
 		"format-ethernet": "󰈀  Wired",
 		"format-disconnected": "󰖪  Offline",
+		"format-disabled": "󰖪  Off",
 		"max-length": 16,
-		"tooltip-format": "{essid} ({signalStrength}%)\n{ipaddr}\nLeft-click: WiFi Menu",
+		"tooltip-format": "{essid} ({signalStrength}%)\n{ipaddr}\nLeft-click: WiFi Menu\nRight-click: Toggle WiFi",
+		"tooltip-format-disabled": "WiFi Disabled\nLeft-click: WiFi Menu\nRight-click: Turn WiFi On",
 		"on-click": "kitty -e ~/.config/waybar/scripts/network menu",
-		"on-click-right": "~/.config/waybar/scripts/network off"
+		"on-click-right": "sh -c 'if [ \"$(nmcli radio wifi)\" = \"enabled\" ]; then ~/.config/waybar/scripts/network off; else ~/.config/waybar/scripts/network on; fi'"
 	},
 
 	"bluetooth": {

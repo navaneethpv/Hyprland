@@ -118,8 +118,8 @@ general = {
     border_size = 2,
 
     col = {
-        active_border = "rgba(7aa2f7ee)",
-        inactive_border = "rgba(414868aa)",
+        active_border = "rgba(c6a0f6ee)",
+        inactive_border = "rgba(494d64aa)",
     },
 
     resize_on_border = false,

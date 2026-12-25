@@ -5,7 +5,7 @@
 	font-weight: 600;
 }
 
-@import "styles/themes/catppuccin-mocha.css";
+@import "styles/themes/catppuccin-macchiato.css";
 
 window#waybar {
 	background-color: transparent;
@@ -127,7 +127,8 @@ window#waybar {
 	color: @teal;
 }
 
-#network.disconnected {
+#network.disconnected,
+#network.disabled {
 	color: @overlay0;
 }
 
