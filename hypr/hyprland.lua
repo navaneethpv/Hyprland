@@ -339,11 +339,11 @@ hl.bind("CTRL + PRINT", hl.dsp.exec_cmd(
     "grim -g \"$(slurp)\" - | swappy -f -"
 ))
 
--- Power
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("systemctl poweroff"))
+-- Power (also works on lock screen)
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("systemctl poweroff"), { locked = true })
 
--- Reboot
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("systemctl reboot"))
+-- Reboot (also works on lock screen)
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("systemctl reboot"), { locked = true })
 -- Clipboard Manager (Enter: Copy, Alt+Delete: Delete, Ctrl+Delete: Wipe)
 hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard.sh"))
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard.sh --wipe"))
