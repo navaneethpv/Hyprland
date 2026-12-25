@@ -314,7 +314,7 @@ AUR_PACKAGES=(
     visual-studio-code-bin
     postman-bin
     mpvpaper
-    apple_cursor
+    whitesur-cursor-theme-git
     otf-commit-mono-nerd
     eww
 )

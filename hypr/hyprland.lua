@@ -59,6 +59,7 @@ local menu = "rofi -show drun -theme ~/.config/rofi/theme.rasi"
     hl.exec_cmd("dunst &")
     hl.exec_cmd("hyprsunset &")
     hl.exec_cmd("swayosd-server &")
+    hl.exec_cmd("hyprctl setcursor WhiteSur-cursors 32")
     hl.exec_cmd("~/.config/hypr/scripts/power-mode.sh &")
     hl.exec_cmd("eww daemon && eww open-many desktop-widget task-monitor quick-control app-dock media-player dev-monitor &")
     
@@ -67,8 +68,10 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "WhiteSur-cursors")
+hl.env("XCURSOR_SIZE", "32")
+hl.env("HYPRCURSOR_THEME", "WhiteSur-cursors")
+hl.env("HYPRCURSOR_SIZE", "32")
 
 -- Dynamic GPU Mode Selection based on your state file
 local gpu_mode_file = os.getenv("HOME") .. "/.config/hypr/gpu/mode"
