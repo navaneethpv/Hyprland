@@ -107,11 +107,14 @@
         (label :class "footer-item" :text "󰅐  ${uptime_str}" :halign "start" :truncate false)
         (label :class "footer-item" :text "󰁹  ${bat_pct}%" :halign "end" :truncate false)))
 
-    ;; Right Column: Full-height Transparent Mascot (No border)
+    ;; Right Column: Mascot (Commented out old one so you can switch back anytime)
     (box :class "mascot-wrap" :valign "fill"
-      (image :path "/home/navaneeth/.config/eww/assets/hyprchan.png"
-             :image-height 430
-             :valign "end"))))
+      ;; (image :path "/home/navaneeth/.config/eww/assets/hyprchan.png"
+      ;;        :image-height 430
+      ;;        :valign "end")
+      (image :path "/home/navaneeth/.config/eww/assets/ironman.png"
+             :image-height 340
+             :valign "center"))))
 
 (defwindow desktop-widget
   :monitor 0
@@ -119,7 +122,7 @@
                       :y "54px"
                       :width "700px"
                       :anchor "top left")
-  :stacking "bg"
+  :stacking "bottom"
   :focusable false
   (desktop_card))
 
@@ -160,7 +163,7 @@
                       :width "46%"
                       :height "48%"
                       :anchor "top right")
-  :stacking "bg"
+  :stacking "bottom"
   :focusable false
   (task_monitor_card))
 
@@ -211,7 +214,7 @@
                       :y "20px"
                       :width "370px"
                       :anchor "bottom left")
-  :stacking "bg"
+  :stacking "bottom"
   :focusable false
   (quick_control_card))
 
@@ -236,7 +239,7 @@
   :geometry (geometry :x "0px"
                       :y "20px"
                       :anchor "bottom center")
-  :stacking "bg"
+  :stacking "bottom"
   :focusable false
   (app_dock_card))
 
@@ -265,6 +268,6 @@
                       :y "20px"
                       :width "350px"
                       :anchor "bottom right")
-  :stacking "bg"
+  :stacking "bottom"
   :focusable false
   (media_card))

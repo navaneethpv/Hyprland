@@ -57,6 +57,7 @@ window#waybar {
 }
 
 #clock,
+#idle_inhibitor,
 #cpu,
 #memory,
 #temperature,
@@ -76,6 +77,14 @@ window#waybar {
 
 #clock {
 	color: @lavender;
+}
+
+#idle_inhibitor {
+	color: @overlay1;
+}
+
+#idle_inhibitor.activated {
+	color: @mauve;
 }
 
 #cpu {

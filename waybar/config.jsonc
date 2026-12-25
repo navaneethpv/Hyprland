@@ -31,6 +31,7 @@
 		"orientation": "inherit",
 		"modules": [
 			"clock",
+			"idle_inhibitor",
 			"group/sys-drawer"
 		]
 	},
@@ -83,6 +84,16 @@
 	"clock": {
 		"format": " {:%H:%M  •  %a %d}",
 		"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+	},
+
+	"idle_inhibitor": {
+		"format": "{icon}",
+		"format-icons": {
+			"activated": "",
+			"deactivated": ""
+		},
+		"tooltip-format-activated": "Idle Inhibitor: ON (Do Not Lock)",
+		"tooltip-format-deactivated": "Idle Inhibitor: OFF (Auto-lock enabled)"
 	},
 
 	"cpu": {
